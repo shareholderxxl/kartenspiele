@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Online-Kartenspiele mit KI-Spielern, Text- und Sprachchat – Doppelkopf und Skat." />
+    <meta name="theme-color" content="#1f7a5c" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#10171b" media="(prefers-color-scheme: dark)" />
+    <title>Kartenspiele</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #eef2f0;
+        --fg: #16211c;
+        --muted: #4c5c54;
+        --card: #ffffff;
+        --card-border: #cfdad4;
+        --accent: #1f7a5c;
+        --accent-contrast: #ffffff;
+        --shadow: 0 10px 30px rgba(20, 40, 32, 0.12);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #10171b;
+          --fg: #e7efeb;
+          --muted: #9db0a8;
+          --card: #172229;
+          --card-border: #2b3a42;
+          --accent: #3fae86;
+          --accent-contrast: #0c1512;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+        background: var(--bg);
+        color: var(--fg);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      main { width: 100%; max-width: 720px; }
+      h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); margin: 0 0 6px; letter-spacing: -0.02em; }
+      .sub { color: var(--muted); margin: 0 0 28px; font-size: 1.05rem; }
+      .games { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+      a.game {
+        display: block;
+        text-decoration: none;
+        color: inherit;
+        background: var(--card);
+        border: 1px solid var(--card-border);
+        border-radius: 16px;
+        padding: 22px;
+        box-shadow: var(--shadow);
+        transition: transform 0.12s ease, border-color 0.12s ease;
+      }
+      a.game:hover, a.game:focus-visible { transform: translateY(-2px); border-color: var(--accent); outline: none; }
+      .game h2 { margin: 0 0 8px; font-size: 1.35rem; }
+      .game p { margin: 0 0 16px; color: var(--muted); line-height: 1.45; }
+      .btn {
+        display: inline-block;
+        background: var(--accent);
+        color: var(--accent-contrast);
+        border-radius: 10px;
+        padding: 10px 16px;
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+      .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+      .badge {
+        font-size: 0.78rem;
+        color: var(--muted);
+        border: 1px solid var(--card-border);
+        border-radius: 999px;
+        padding: 3px 10px;
+      }
+      footer { margin-top: 28px; color: var(--muted); font-size: 0.85rem; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Kartenspiele</h1>
+      <p class="sub">Online-Kartenspiele mit KI-Spielern, Text- und Sprachchat.</p>
+      <div class="games">
+        <a class="game" href="/doppelkopf/">
+          <h2>Doppelkopf</h2>
+          <p>Nach den Turnierspielregeln des DDoV: Normalspiel, Hochzeiten, Soli, Re/Kontra mit Absagen und Sonderpunkten.</p>
+          <span class="btn">Doppelkopf spielen</span>
+          <div class="badges">
+            <span class="badge">4 Spieler</span>
+            <span class="badge">DDoV-Regeln</span>
+            <span class="badge">Voice-Chat</span>
+          </div>
+        </a>
+        <a class="game" href="/skat/">
+          <h2>Skat</h2>
+          <p>Kern-Skatordnung: Reizen, Farb-, Grand- und Nullspiele, Ramsch, Trumpfzwang, Kontra/Re.</p>
+          <span class="btn">Skat spielen</span>
+          <div class="badges">
+            <span class="badge">3 Spieler</span>
+            <span class="badge">ISkO</span>
+            <span class="badge">Voice-Chat</span>
+          </div>
+        </a>
+        <a class="game" href="/maumau/">
+          <h2>Mau Mau</h2>
+          <p>Der Ablege-Klassiker mit Hausregeln: 7 ziehen, 8 aussetzen, Bube wünscht – und „Mau!" rufen.</p>
+          <span class="btn">Mau Mau spielen</span>
+          <div class="badges">
+            <span class="badge">2–4 Spieler</span>
+            <span class="badge">Hausregeln wählbar</span>
+            <span class="badge">Voice-Chat</span>
+          </div>
+        </a>
+        <a class="game" href="/schafkopf/">
+          <h2>Schafkopf</h2>
+          <p>Der bayerische Klassiker: Sauspiel mit gerufener Sau, Wenz, Farbsolo, Tout und Sie.</p>
+          <span class="btn">Schafkopf spielen</span>
+          <div class="badges">
+            <span class="badge">4 Spieler</span>
+            <span class="badge">Bayerisches Blatt</span>
+            <span class="badge">Voice-Chat</span>
+          </div>
+        </a>
+        <a class="game" href="/romme/">
+          <h2>Rommé</h2>
+          <p>Melden, ablegen, „Rummé!": Sequenzen und Drillinge mit zwei Blättern und Jokern.</p>
+          <span class="btn">Rommé spielen</span>
+          <div class="badges">
+            <span class="badge">2–6 Spieler</span>
+            <span class="badge">Meldespiel</span>
+            <span class="badge">Voice-Chat</span>
+          </div>
+        </a>
+      </div>
+      <footer>Gespeicherte Spielrunden findest du auf der Startseite des jeweiligen Spiels.</footer>
+    </main>
+    <script>
+      // Alt-Links mit ?game=<id> gehoeren zum Doppelkopf
+      (function () {
+        var id = new URLSearchParams(location.search).get('game');
+        if (id) location.replace('/doppelkopf/game/' + encodeURIComponent(id));
+      })();
+    </script>
+  </body>
+</html>

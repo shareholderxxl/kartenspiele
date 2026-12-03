@@ -1,0 +1,12 @@
+# coturn-Konfiguration (wird beim Deployment gerendert)
+listening-port=3478
+min-port=49160
+max-port=49200
+fingerprint
+use-auth-secret
+static-auth-secret={TURN_SECRET}
+realm=doppelkopf
+external-ip={EXTERNAL_IP}
+no-cli
+no-multicast-peers
+log-file=syslog

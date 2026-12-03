@@ -1,0 +1,19 @@
+[Unit]
+Description=Kartenspiel-Server (Doppelkopf, Skat, …)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=doko
+Group=doko
+WorkingDirectory=/opt/kartenspiele
+EnvironmentFile=/etc/kartenspiele.env
+ExecStart=/opt/kartenspiele/node_modules/.bin/tsx packages/server/src/index.ts
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

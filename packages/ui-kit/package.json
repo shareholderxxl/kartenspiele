@@ -1,0 +1,23 @@
+{
+  "name": "@spiel/ui-kit",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Spiel-agnostische UI-Bausteine: Karten, Suiten-Symbole, Theme, Chat, Regeln-Dialog, Sprachchat.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles.css": "./styles.css"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.7.0"
+  },
+  "dependencies": {
+    "@spiel/shared": "*"
+  }
+}

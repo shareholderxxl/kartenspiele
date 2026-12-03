@@ -1,0 +1,36 @@
+{
+  "name": "doppelkopf",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "packages/shared",
+    "packages/ui-kit",
+    "packages/server",
+    "games/doppelkopf",
+    "apps/client-doppelkopf",
+    "games/skat",
+    "apps/client-skat",
+    "games/maumau",
+    "apps/client-maumau",
+    "games/schafkopf",
+    "apps/client-schafkopf",
+    "games/romme",
+    "apps/client-romme"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "dev": "npm run dev --workspace packages/server & npm run dev --workspace apps/client-doppelkopf",
+    "start": "npm run start --workspace packages/server",
+    "bench": "tsx scripts/bench.mts",
+    "e2e:skat": "NODE_TLS_REJECT_UNAUTHORIZED=0 node packages/server/test/e2e-skat.mjs",
+    "e2e:doko": "NODE_TLS_REJECT_UNAUTHORIZED=0 node packages/server/test/e2e.mjs",
+    "bench:skat": "tsx scripts/bench-skat.mts",
+    "e2e:maumau": "NODE_TLS_REJECT_UNAUTHORIZED=0 node packages/server/test/e2e-maumau.mjs",
+    "e2e:schafkopf": "NODE_TLS_REJECT_UNAUTHORIZED=0 node packages/server/test/e2e-schafkopf.mjs",
+    "e2e:romme": "NODE_TLS_REJECT_UNAUTHORIZED=0 node packages/server/test/e2e-romme.mjs"
+  }
+}

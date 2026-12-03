@@ -1,0 +1,64 @@
+/* ---------------------------------------------------------------------------
+   Responsive: Tablet, Mobile, Landscape-Handy
+   --------------------------------------------------------------------------- */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  :root { --card-w-max: clamp(50px, 8vw, 78px); }
+  .settlement-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  :root { --topbar-h: 52px; --card-w-max: clamp(44px, 15.5vw, 64px); }
+
+  .topbar { padding: 6px 10px; gap: 6px; }
+  .brand { font-size: 16px; }
+  .brand small { display: none; }
+  .btn { min-height: 38px; padding: 8px 12px; }
+  .btn-sm { min-height: 30px; }
+
+  .table { padding: 6px 6px 0; gap: 6px; }
+  .table-grid { grid-template-columns: 54px 1fr 54px; grid-template-rows: auto 1fr auto; gap: 4px; }
+  .seat { padding: 5px 4px; border-radius: var(--radius-sm); }
+  .seat-name { font-size: 12px; }
+  .seat-name .avatar { width: 18px; height: 18px; font-size: 9px; }
+  .seat-tricks { font-size: 11px; }
+  .seat-cards { min-height: 34px; }
+  .seat-cards .card.back { margin-left: -14px; }
+  .announce-chip { font-size: 9px; padding: 1px 6px; }
+
+  /* Hand: eine Reihe, horizontal scrollbar */
+  .hand {
+    flex-wrap: nowrap; justify-content: flex-start; min-height: calc(var(--card-h) + 20px);
+    padding: 10px 8px; gap: 5px; -webkit-overflow-scrolling: touch;
+  }
+  .hand .card { width: var(--card-w); height: calc(var(--card-w) * 1.43); }
+
+  .actionbar { padding: 8px 10px; gap: 8px; }
+
+  /* Abrechnung: gestapelt */
+  .settlement-grid { grid-template-columns: 1fr; }
+  .settle-tricks { max-height: 150px; }
+  .card.mini { width: 34px; height: 50px; }
+  .card.mini .center-suit { width: 18px; height: 18px; }
+
+  /* Chat als Bottom-Sheet */
+  .chat-panel {
+    left: 0; right: 0; width: auto; top: auto; bottom: 0;
+    height: min(72dvh, 520px); border-left: none; border-top: 1px solid var(--border);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0; box-shadow: var(--shadow-lg);
+  }
+  .slots { grid-template-columns: 1fr; }
+}
+
+/* Landscape-Handy: kompakte Höhen */
+@media (max-height: 520px) and (orientation: landscape) {
+  :root { --topbar-h: 44px; --card-w-max: clamp(40px, 9vh, 56px); }
+  .topbar { min-height: var(--topbar-h); padding: 4px 10px; }
+  .table-grid { grid-template-rows: auto 1fr auto; }
+  .hand { min-height: calc(var(--card-h) + 14px); padding: 6px; }
+  .actionbar { padding: 6px 10px; }
+  .last-trick-corner { display: none; }
+  .trick-winner-tag { display: none; }
+}
