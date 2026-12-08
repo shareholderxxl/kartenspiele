@@ -133,7 +133,7 @@ app.post('/api/lobby', (req, res) => {
   }
 });
 
-app.use('/regeln-pdf', express.static(process.env.RULES_DIR ?? '/home/hermes/Kartenspiel'));
+app.use('/regeln-pdf', express.static(process.env.RULES_DIR ?? '/home/hermes/Documents/Kartenspiel'));
 
 /**
  * WebRTC-ICE-Konfiguration fuer den Sprachchat. Ohne TURN liefert die App nur

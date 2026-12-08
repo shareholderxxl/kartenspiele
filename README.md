@@ -13,7 +13,7 @@ Online-Kartenspiele mit KI-Spielern, Einladung per Link, Text-Chat und Sprachcha
 ## Spiele
 
 ### Doppelkopf (DDoV)
-Die offiziellen PDFs liegen im Ordner `~/Kartenspiel/`:
+Die offiziellen PDFs liegen im Ordner `~/Documents/Kartenspiel/`:
 - `Turnierspielregeln-DDoV-Stand-2026-02-21.pdf` (28 Seiten)
 - `Turnierspielordnung-DDoV-Stand-2026-02-21.pdf` (38 Seiten)
 
@@ -45,7 +45,7 @@ Monorepo (npm Workspaces, TypeScript, Node 22):
 
 ## Starten (LAN)
 ```bash
-cd ~/Kartenspiel/kartenspiele
+cd ~/Documents/Kartenspiel/kartenspiele
 ./start.sh          # Server auf Port 8123 (PID-File /tmp/doko.pid, Log /tmp/doko-server.log)
 ./stop.sh           # beenden
 ```
